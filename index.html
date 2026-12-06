@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى بشرى 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  :root{
+    --pink:#ff7eb6;
+    --purple:#a78bfa;
+    --blue:#7dd3fc;
+    --ink:#4a3a52;
+    --ink-soft:#7c6a86;
+    --bg-glass: rgba(255, 255, 255, 0.65);
+  }
+
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:linear-gradient(170deg,#fff6fb 0%,#f8eeff 45%,#eef6ff 100%);
+    color:var(--ink);
+    line-height:2;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== خلفية القلوب الطائرة ===== */
+  .hearts-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .floating{
+    position:absolute;
+    bottom:-12vh;
+    animation:floatUp linear infinite;
+    will-change:transform;
+  }
+  @keyframes floatUp{
+    from{transform:translateY(0) rotate(0deg)}
+    to{transform:translateY(-125vh) rotate(360deg)}
+  }
+
+  /* هالات ضوئية ناعمة */
+  .blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;pointer-events:none}
+  .blob.b1{width:420px;height:420px;background:#ffd6e8;top:-120px;right:-100px}
+  .blob.b2{width:380px;height:380px;background:#e0d4ff;bottom:-140px;left:-120px}
+  .blob.b3{width:300px;height:300px;background:#d6f0ff;top:45%;left:-120px;opacity:.4}
+
+  .wrap{position:relative;z-index:1}
+
+  /* ===== زر الموسيقى العائم ===== */
+  .music-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff8ec2, #b48cf2);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px -5px rgba(200,110,190,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 100;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px -5px rgba(200,110,190,0.9);
+  }
+
+  .music-btn.playing {
+    animation: pulseMusic 2s infinite;
+  }
+
+  @keyframes pulseMusic {
+    0% { box-shadow: 0 0 0 0 rgba(255, 126, 182, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 126, 182, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 126, 182, 0); }
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+    padding:40px 22px;
+    position:relative;
+  }
+
+  .hero .kicker{
+    font-size:clamp(.95rem,2.6vw,1.1rem);
+    letter-spacing:.5px;
+    color:var(--ink-soft);
+    background:var(--bg-glass);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,.9);
+    padding:8px 22px;
+    border-radius:999px;
+    box-shadow:0 10px 30px -18px rgba(190,120,180,.8);
+    animation:fadeUp 1s .1s both;
+  }
+
+  /* اسم المصمم */
+  .designer-credit {
+    font-size: 0.95rem;
+    color: #b48cf2;
+    margin-top: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: fadeUp 1s .2s both;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero h1{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:clamp(3.5rem,15vw,9rem);
+    line-height:1.15;
+    margin:18px 0 6px;
+    background:linear-gradient(100deg,#ff7eb6,#c084fc,#7dd3fc,#ff7eb6);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    animation:shimmer 7s linear infinite, fadeUp 1s .3s both;
+    filter:drop-shadow(0 12px 28px rgba(255,126,182,.35));
+  }
+  @keyframes shimmer{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+
+  .hero p.sub{
+    font-size:clamp(1rem,3.4vw,1.35rem);
+    color:var(--ink-soft);
+    max-width:520px;
+    animation:fadeUp 1s .5s both;
+  }
+
+  .hero .emoji-row{
+    font-size:clamp(1.4rem,5vw,2rem);
+    margin-top:26px;
+    letter-spacing:14px;
+    animation:fadeUp 1s .65s both;
+  }
+  .hero .emoji-row span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+  .hero .emoji-row span:nth-child(2){animation-delay:.25s}
+  .hero .emoji-row span:nth-child(3){animation-delay:.5s}
+  .hero .emoji-row span:nth-child(4){animation-delay:.75s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .scroll-hint{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+    font-size:.85rem;color:var(--ink-soft);
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    animation:fadeUp 1s 1s both;
+  }
+  .scroll-hint .arrow{animation:bounceDown 1.8s infinite;font-size:1.1rem}
+  @keyframes bounceDown{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ===== SECTIONS ===== */
+  .section{
+    max-width:900px;
+    margin:0 auto;
+    padding:80px 22px;
+  }
+
+  .sec-title{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:clamp(1.8rem,6vw,2.8rem);
+    text-align:center;
+    margin-bottom:14px;
+    background:linear-gradient(90deg,#ff7eb6,#b48cf2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  .sec-sub{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:1rem;
+    margin-bottom:42px;
+  }
+
+  .card{
+    background:var(--bg-glass);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:30px;
+    padding:40px 34px;
+    box-shadow:0 24px 50px -30px rgba(180,110,170,.55);
+  }
+
+  .letter p{
+    font-size:clamp(1.05rem,3.2vw,1.15rem);
+    color:var(--ink);
+    margin-bottom:22px;
+    text-align:justify;
+  }
+  .letter p:last-child{margin-bottom:0}
+  .letter .hl{
+    color:#d9559a;
+    font-weight:700;
+    background:linear-gradient(transparent 62%, #ffd6e8 62%);
+    padding:0 3px;
+  }
+  .letter .first-letter{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:1.6rem;
+    color:#d9559a;
+    float: right;
+    margin-left: 5px;
+  }
+
+  /* ===== بطاقات الصفات ===== */
+  .traits{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+    margin-top:38px;
+  }
+  .trait{
+    background:var(--bg-glass);
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:24px;
+    padding:26px 20px;
+    text-align:center;
+    box-shadow:0 18px 36px -28px rgba(180,110,170,.9);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .trait:hover{
+    transform:translateY(-8px);
+    box-shadow:0 26px 44px -26px rgba(180,110,170,.85);
+  }
+  .trait .ic{
+    font-size:2.2rem;display:block;margin-bottom:10px;
+  }
+  .trait h3{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:1.2rem;color:#b04f92;margin-bottom:6px;
+  }
+  .trait p{font-size:.95rem;color:var(--ink-soft);line-height:1.85}
+
+  /* ===== الذكريات ===== */
+  .memories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+  }
+  .memory{
+    position:relative;
+    background:var(--bg-glass);
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:26px;
+    padding:28px 22px 24px;
+    box-shadow:0 20px 40px -30px rgba(150,110,200,.9);
+    overflow:hidden;
+    transition:transform .35s ease;
+  }
+  .memory:hover{transform:translateY(-6px)}
+  .memory .num{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:.9rem;
+    color:#fff;
+    background:linear-gradient(135deg,#ff9ec4,#b48cf2);
+    width:36px;height:36px;
+    display:grid;place-items:center;
+    border-radius:12px;
+    margin-bottom:14px;
+  }
+  .memory h3{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:1.15rem;color:#a8468a;margin-bottom:8px;
+  }
+  .memory p{font-size:.95rem;color:var(--ink-soft);line-height:1.9}
+
+  /* ===== فاصل ===== */
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    max-width:340px;margin:0 auto;opacity:.8;
+  }
+  .divider i{
+    flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,#ffb8d6,transparent);
+  }
+  .divider span{font-size:1.2rem}
+
+  /* ===== السؤال ===== */
+  .question-box{
+    text-align:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,240,250,.85));
+    border:2px dashed rgba(255,158,196,.75);
+    border-radius:34px;
+    padding:60px 26px;
+    box-shadow:0 30px 60px -34px rgba(190,110,170,.85);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .question-box h2{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:clamp(1.5rem,5.2vw,2.3rem);
+    color:#c2478f;
+    line-height:1.6;
+    margin-bottom:10px;
+  }
+  .question-box .q-emoji{
+    font-size:2.5rem;display:block;margin-bottom:12px;
+    animation:heartbeat 1.6s ease-in-out infinite;
+  }
+  @keyframes heartbeat{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}60%{transform:scale(1)}}
+
+  .no-msg{
+    min-height:30px;
+    color:#a05c8b;
+    font-size:1.05rem;
+    margin-bottom:6px;
+    transition:opacity .3s;
+    font-weight: 500;
+  }
+
+  .btn-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    min-height:160px;
+    margin-top:10px;
+  }
+
+  .btn{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:1.1rem;
+    border:none;
+    cursor:pointer;
+    padding:16px 45px;
+    border-radius:999px;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    user-select:none;
+  }
+
+  .btn-yes{
+    background:linear-gradient(135deg,#ff8ec2,#b48cf2);
+    color:#fff;
+    box-shadow:0 16px 34px -14px rgba(200,110,190,.95);
+  }
+  .btn-yes:hover{box-shadow:0 22px 42px -14px rgba(200,110,190,1)}
+
+  .btn-no{
+    background:#fff;
+    color:#b58aa8;
+    border:2px solid #f3d6e6;
+    box-shadow:0 12px 26px -18px rgba(180,120,170,.9);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  }
+
+  /* نتيجة نعم */
+  .result{
+    display:none;
+    animation:fadeUp .8s both;
+  }
+  .result.show{display:block}
+  .result .big{
+    font-family:'Baloo Bhaijaan 2',cursive;
+    font-size:clamp(1.8rem,6vw,2.8rem);
+    background:linear-gradient(90deg,#ff7eb6,#b48cf2,#7dd3fc);
+    background-size:200%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 4s linear infinite;
+    margin-bottom:14px;
+  }
+  .result p{color:var(--ink-soft);font-size:1.1rem;max-width:500px;margin:0 auto 10px}
+
+  /* ===== الفوتر ===== */
+  footer{
+    text-align:center;
+    padding:60px 22px 46px;
+    color:var(--ink-soft);
+    font-size:.95rem;
+  }
+  footer .heart{color:#ff7eb6}
+
+  /* ===== ظهور تدريجي ===== */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease, transform .9s cubic-bezier(.22,1,.36,1)}
+  .reveal.show{opacity:1;transform:translateY(0)}
+
+  /* ===== كونفيتي ===== */
+  .confetti{
+    position:fixed;
+    top:-12vh;
+    z-index:999;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(120vh) rotate(600deg);opacity:.2}
+  }
+
+  @media (max-width:520px){
+    .section{padding:60px 18px}
+    .card{padding:28px 22px;border-radius:26px}
+    .question-box{padding:40px 18px;border-radius:28px}
+    .btn{padding:14px 30px;font-size:1rem}
+    .music-btn { bottom: 20px; left: 20px; width: 45px; height: 45px; font-size: 1.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ملف الموسيقى (تأكدي أن اسم الملف song.mp3 وموجود بجانب الـ html) -->
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<!-- زر الموسيقى -->
+<button class="music-btn" id="musicBtn" title="تشغيل/إيقاف الموسيقى">🎵</button>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="wrap">
+
+  <!-- ============ المقدمة ============ -->
+  <header class="hero">
+    <div class="kicker">✨ هدية صغيرة… لشخص كبير في قلبي ✨</div>
+    
+    <!-- اسم المصمم -->
+    <div class="designer-credit">🎨 تصميم: براهمي زكرياء</div>
+
+    <h1>بشرى</h1>
+    <p class="sub">هذه الصفحة كلها لكِ… كل حرف فيها كُتب بابتسامة، وكل سطر فيها يشبهكِ 💗</p>
+    <div class="emoji-row"><span>🌸</span><span>💖</span><span>🦋</span><span>✨</span></div>
+
+    <div class="scroll-hint">
+      <span>انزلي شوي… في كلام كثير لك</span>
+      <span class="arrow">⌄</span>
+    </div>
+  </header>
+
+  <!-- ============ الرسالة الطويلة ============ -->
+  <section class="section reveal">
+    <h2 class="sec-title">رسالة لكِ 💌</h2>
+    <p class="sec-sub">اقرئيها على راحتك… مافيها عجلة</p>
+
+    <div class="card letter">
+      <p><span class="first-letter">ف</span>ي هذا العالم المزدحم، الذي يركض فيه الجميع ولا يتوقف أحد… يوجد أشخاص يمرّون في حياتنا كالنسيم، ويوجد أشخاص يتركون أثراً كالمطر على أرضٍ عطشى. وأنتِ يا بشرى، من النوع الثاني تماماً.</p>
+
+      <p>لا أذكر بالضبط كيف بدأت الحكاية، ولا في أي يوم بالضبط دخلتِ إلى حياتي، لكنّي أذكر جيداً ذلك الشعور الغريب المريح الذي رافقني بعد أول حديث بيننا… شعور أنني وجدت إنسانة <span class="hl">تُشبهني دون أن تُقلّدني</span>، وتفهمني دون أن أحتاج أن أشرح.</p>
+
+      <p>منذ ذلك اليوم، صارت الأشياء العادية أجمل. القهوة صارت ألذ، والمساء صار أدفأ، والأخبار — حتى الحزينة منها — صارت تحتمل أن تُقال، فقط لأنكِ موجودة في الطرف الآخر من الحكاية تسمعين.</p>
+
+      <p>بشرى… أنتِ لستِ فقط صديقة. أنتِ ذلك المكان الذي لا أضطر فيه إلى أن أُمثّل، ولا أن أُجمّل كلامي، ولا أن أخفي تعبي. معكِ أستطيع أن أكون نسخةً خاماً من نفسي، دون خوف من حكم أو استغراب.</p>
+
+      <p>في طيبتكِ شيء يشبه الضوء، هادئ لكنه يُنير كل من يقترب. وفي ضحكتكِ شيء يشبه الدواء، تصل إلى القلب قبل الأذن. وأنا — بكل صدق — أعتبر نفسي محظوظةً لأنّ الحياة وضعتكِ في طريقي.</p>
+
+      <p>كتبتُ هذه الصفحة الصغيرة لأن الكلمات الكبيرة دائماً تُخيفني، ولأنني أردت أن أقول لكِ شيئاً واحداً ببساطة: <span class="hl">شكراً لأنكِ أنتِ.</span> شكراً لأنكِ بقيتِ، وشكراً لأنكِ اخترتِ أن تكوني هذه الإنسانية الجميلة في زمنٍ صار فيه الوفاء نادراً.</p>
+    </div>
+
+    <!-- بطاقات الصفات -->
+    <div class="traits">
+      <div class="trait reveal">
+        <span class="ic">🤍</span>
+        <h3>قلبكِ</h3>
+        <p>واسعٌ أكثر مما ينبغي، يتّسع للناس حتى حين لا يتّسع الناس لكِ.</p>
+      </div>
+      <div class="trait reveal">
+        <span class="ic">😄</span>
+        <h3>ضحكتكِ</h3>
+        <p>لو كانت ضحكة تُباع، لكنتُ أول من يشتريها كل صباح.</p>
+      </div>
+      <div class="trait reveal">
+        <span class="ic">🌷</span>
+        <h3>طيبتكِ</h3>
+        <p>تفعلين الخير وكأنه أمرٌ طبيعي… وهذا أجمل ما فيكِ.</p>
+      </div>
+      <div class="trait reveal">
+        <span class="ic">🦋</span>
+        <h3>وجودكِ</h3>
+        <p>يشبه نسمة الصباح… لا أحد يلاحظها، لكن الجميع يحبّها.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><i></i><span>💗</span><i></i></div>
+
+  <!-- ============ الذكريات ============ -->
+  <section class="section reveal">
+    <h2 class="sec-title">حكاياتنا 📖</h2>
+    <p class="sec-sub">لحظات صغيرة… لكنها بحجم العمر</p>
+
+    <div class="memories">
+      <div class="memory reveal">
+        <div class="num">١</div>
+        <h3>أول حديث</h3>
+        <p>بدأ كل شيء بكلمة، ثم بعشر، ثم بساعات لم نشعر بها. من يومها وأنا أعرف أنكِ ستبقين.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">٢</div>
+        <h3>ضحك بلا سبب</h3>
+        <p>تلك الأيام التي ضحكنا فيها على أتفه الأشياء، حتى نسينا لماذا بدأنا الضحك أصلاً.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">٣</div>
+        <h3>سهراتنا</h3>
+        <p>الليل معكِ قصيرٌ دائماً، والكلام معكِ لا ينتهي… وكأن الوقت يتظاهر بأنه لا يمرّ.</p>
+      </div>
+
+      <div class="memory reveal">
+        <div class="num">٤</div>
+        <h3>يوم كنتِ بجانبي</h3>
+        <p>لم تفعلي شيئاً كبيراً… فقط بقيتِ. وهذا كان أكبر شيء على الإطلاق.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal"><i></i><span>🌸</span><i></i></div>
+
+  <!-- ============ السؤال ============ -->
+  <section class="section reveal" id="questionSection">
+    <div class="question-box">
+      <div id="questionPart">
+        <span class="q-emoji">💖</span>
+        <h2>بشرى… عندي سؤال صغير</h2>
+        <p style="color:var(--ink-soft);margin-bottom:4px; font-size:1.1rem;">هل تبقين صديقتي… للأبد؟</p>
+
+        <p class="no-msg" id="noMsg">اختاري بقلبك… بلا ضغط 😌</p>
+
+        <div class="btn-row" id="btnRow">
+          <button class="btn btn-yes" id="yesBtn">نعم طبعاً 💕</button>
+          <button class="btn btn-no" id="noBtn">لا…؟</button>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <div class="big">كنتُ أعرف! 🥹💗</div>
+        <p>إذاً الاتفاق رسمي… صداقةٌ لا تنتهي، ولا تُكسر، ولا تُنسى.</p>
+        <p>شكراً لأنكِ في حياتي يا بشرى… ويا رب تبقين دائماً بألف خير 🌸</p>
+        <div style="font-size:2.5rem;margin-top:20px">💗 ✨ 🦋 ✨ 💗</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    صُنعت هذه الصفحة بحبّ <span class="heart">♥</span> — خصيصاً لكِ يا بشرى
+  </footer>
+
+</div>
+
+<script>
+/* ============ قلوب الخلفية ============ */
+(function(){
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['💗','💖','✨','🌸','💫','🎀','🦋','💕','🌷'];
+  const frag = document.createDocumentFragment();
+
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('span');
+    s.className = 'floating';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (12 + Math.random() * 20) + 'px';
+    s.style.animationDuration = (14 + Math.random() * 18) + 's';
+    s.style.animationDelay = (-Math.random() * 30) + 's';
+    s.style.opacity = (0.15 + Math.random() * 0.35).toFixed(2);
+    frag.appendChild(s);
+  }
+  bg.appendChild(frag);
+})();
+
+/* ============ ظهور تدريجي عند التمرير ============ */
+(function(){
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('show'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+  items.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 90 + 'ms';
+    io.observe(el);
+  });
+})();
+
+/* ============ مشغل الموسيقى ============ */
+(function(){
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  let isPlaying = false;
+
+  btn.addEventListener('click', () => {
+    if (isPlaying) {
+      music.pause();
+      btn.classList.remove('playing');
+      btn.textContent = '🎵';
+    } else {
+      music.play().then(() => {
+        btn.classList.add('playing');
+        btn.textContent = '⏸️';
+      }).catch(e => {
+        alert('يرجى التأكد من وجود ملف song.mp3 بجانب الكود.');
+      });
+    }
+    isPlaying = !isPlaying;
+  });
+})();
+
+/* ============ السؤال التفاعلي ============ */
+(function(){
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn  = document.getElementById('noBtn');
+  const noMsg  = document.getElementById('noMsg');
+  const result = document.getElementById('result');
+  const questionPart = document.getElementById('questionPart');
+
+  const messages = [
+    'متأكدة؟ 🥺',
+    'فكّري مرة ثانية…',
+    'بشرى الحلوة تقول لا؟! مستحيل 😌',
+    'خلاص خلاص زعلت… 😭',
+    'الزر يهرب منكِ 😂',
+    'حاولي مرة ثانية… لن تنجحي 🌸',
+    'الـ"نعم" أرحم لكِ 💗',
+    'أنا صبور… وأنتِ؟ 😌✨'
+  ];
+
+  let noCount = 0;
+
+  function moveNo() {
+    noCount++;
+    const range = window.innerWidth < 520 ? 80 : 230;
+    const x = (Math.random() - 0.5) * range * 2;
+    const y = (Math.random() - 0.5) * range;
+    const scale = Math.max(0.42, 1 - noCount * 0.08);
+
+    noBtn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    noBtn.style.opacity = Math.max(0.35, 1 - noCount * 0.08);
+    noMsg.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
+
+    yesBtn.style.transform = `scale(${Math.min(1 + noCount * 0.15, 1.8)})`;
+  }
+
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); moveNo(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); }, { passive: false });
+
+  yesBtn.addEventListener('click', () => {
+    questionPart.style.display = 'none';
+    result.classList.add('show');
+    burstConfetti();
+    setTimeout(burstConfetti, 900);
+    setTimeout(burstConfetti, 1900);
+  });
+
+  /* ============ كونفيتي ============ */
+  function burstConfetti() {
+    const icons = ['💖','💗','✨','🌸','💫','🎉','🦋','💕'];
+    for (let i = 0; i < 45; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = icons[Math.floor(Math.random() * icons.length)];
+      c.style.left = (Math.random() * 100) + 'vw';
+      c.style.fontSize = (14 + Math.random() * 22) + 'px';
+      c.style.animationDuration = (2.6 + Math.random() * 2.6) + 's';
+      c.style.animationDelay = (Math.random() * 0.8) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6500);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
